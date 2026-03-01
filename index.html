@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản Lý Trông Giữ Xe - Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <h1>Demo - Ứng Dụng Quản Lý Giữ Xe</h1>
+        <p>
+          Bảng điều khiển mô phỏng quy trình tiếp nhận xe, kiểm tra chỗ trống và
+          ghi vé tự động. Dùng để trình diễn các tính năng cơ bản trước khi xây
+          dựng hệ thống hoàn chỉnh.
+        </p>
+      </header>
+      <main>
+        <section class="card">
+          <h2>1. Nhận xe</h2>
+          <p>
+            Điền thông tin phương tiện, nhận dạng biển số từ camera và xác nhận
+            vé gửi xe.
+          </p>
+          <form id="checkin-form">
+            <div class="grid">
+              <label>
+                Họ tên chủ xe
+                <input
+                  type="text"
+                  name="owner"
+                  placeholder="VD: Nguyễn Văn A"
+                  required
+                />
+              </label>
+              <label>
+                Loại xe
+                <select name="vehicleType">
+                  <option value="Xe máy">Xe máy</option>
+                  <option value="Ô tô">Ô tô</option>
+                  <option value="Xe điện">Xe điện</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              Biển số
+              <div class="actions">
+                <input
+                  type="text"
+                  id="license-plate"
+                  name="licensePlate"
+                  placeholder="VD: 59T1-234.56"
+                  required
+                />
+                <button type="button" id="recognize-button">
+                  Nhận dạng xe
+                </button>
+              </div>
+            </label>
+            <label>
+              Ghi chú thêm (tùy chọn)
+              <textarea
+                name="note"
+                rows="3"
+                placeholder="Màu sắc, tình trạng, phụ kiện đi kèm..."
+              ></textarea>
+            </label>
+            <div class="actions">
+              <button type="submit">Ghi vé xe</button>
+              <button type="button" class="secondary" id="check-slots">
+                Kiểm tra chỗ trống
+              </button>
+              <button type="reset" class="secondary">Làm mới</button>
+            </div>
+          </form>
+          <div class="ticket-preview" id="ticket-preview"></div>
+        </section>
+
+        <section class="card">
+          <h2>2. Tổng quan bãi xe</h2>
+          <div class="status-strip">
+            <div class="status">
+              <strong id="slots-available">0</strong>
+              Chỗ trống còn lại
+            </div>
+            <div class="status">
+              <strong id="slots-used">0</strong>
+              Xe đang giữ
+            </div>
+            <div class="status">
+              <strong id="last-ticket">---</strong>
+              Vé gần nhất
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>3. Danh sách xe đã nhận</h2>
+          <div class="search-panel">
+            <div>
+              <label for="search-plate">Tra cứu biển số</label>
+              <p>
+                Nhập biển số để xem nhanh thông tin vé và tự động cuộn tới dòng
+                tương ứng.
+              </p>
+            </div>
+            <div class="search-actions">
+              <input
+                type="text"
+                id="search-plate"
+                placeholder="VD: 59T1-234.56"
+                autocomplete="off"
+              />
+              <button type="button" id="search-button">Tìm biển số</button>
+            </div>
+          </div>
+          <div class="timeline-wrapper">
+            <table id="vehicle-table">
+              <thead>
+                <tr>
+                  <th>Vé</th>
+                  <th>Biển số</th>
+                  <th>Loại xe</th>
+                  <th>Chủ xe</th>
+                  <th>Vị trí gửi</th>
+                  <th>Thời gian gửi</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="empty-state">
+                  <td colspan="7">Chưa có xe nào được nhận.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Lưu đồ quy trình</h2>
+          <ul class="timeline">
+            <li>
+              Nhận xe tại cổng &rarr; chụp ảnh biển số / quét thẻ định danh.
+            </li>
+            <li>
+              Hệ thống kiểm tra chỗ trống &rarr; gợi ý vị trí gửi phù hợp.
+            </li>
+            <li>
+              Ghi vé xe &rarr; in mã vé và cập nhật vào danh sách quản lý.
+            </li>
+            <li>
+              Ghi số xe vào bãi &rarr; giám sát vị trí, trạng thái bãi theo
+              thời gian thực.
+            </li>
+          </ul>
+        </section>
+      </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="app.js" defer></script>
+  </body>
+</html>
+
